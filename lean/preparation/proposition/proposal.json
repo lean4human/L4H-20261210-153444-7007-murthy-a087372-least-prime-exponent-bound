@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$",
+      "id": "positive-index-domain",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least positive integer $k$ for which $3^k+2n$ is prime.",
+      "id": "least-positive-prime-exponent",
+      "lean_fragment": "if h : ∃ k : ℕ, 1 ≤ k ∧ Nat.Prime (3 ^ k + 2 * n) then Nat.find h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If no such $k$ exists, set $a(n)=0$.",
+      "id": "zero-on-empty-set",
+      "lean_fragment": "if h : ∃ k : ℕ, 1 ≤ k ∧ Nat.Prime (3 ^ k + 2 * n) then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound must apply even when $a(n)=0$.",
+      "id": "empty-branch-in-scope",
+      "lean_fragment": "1 ≤ n → murthyA087372FirstPrimeExponent n < M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a natural number $M$ such that $a(n)<M$ for every $n\\ge 1$?",
+      "id": "strict-uniform-bound",
+      "lean_fragment": "∃ M : ℕ, ∀ n : ℕ, 1 ≤ n → murthyA087372FirstPrimeExponent n < M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8dcde5bffc4357cb1b9abd7a38543de454aff3f6",
+  "reading": {
+    "en": {
+      "contribution": "Lean expresses the full strict bound with a least positive prime-producing exponent and an exact zero fallback. The companion disproof cites the fixed Trureturing theorem of the same closed negation.",
+      "credit": "Amarnath Murthy is credited for the conjecture in OEIS A087372, whose AUTHOR line dates the entry to 9 September 2003. Trureturing is credited for the later complete formal refutation.",
+      "motivation": "A strict uniform bound would allow a finite list of positive exponents to decide primality success at each index. The fixed conjecture asks whether one list suffices throughout the sequence.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ be the least positive integer $k$ for which $3^k+2n$ is prime. If no such $k$ exists, set $a(n)=0$.\n\nDoes there exist a natural number $M$ such that $a(n)<M$ for every $n\\ge 1$?",
+      "title": "Murthy’s OEIS A087372 conjecture on a uniform bound for the least prime-producing exponent"
+    },
+    "zh": {
+      "contribution": "Lean 目标写出最小正指数、无解时的零值约定及完整的严格统一上界命题。解答文件引用 Trureturing 固定提交中该完整命题的否证。",
+      "credit": "猜想见 Amarnath Murthy 的 OEIS A087372 条目，AUTHOR 栏将条目署于 2003 年 9 月 9 日。完整的形式化否证归于 Trureturing。",
+      "motivation": "若存在严格统一上界，就能在每个下标测试同一个有限指数列表，判断是否有指数使相应的和为素数。",
+      "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为使 $3^k+2n$ 成为素数的最小正整数 $k$。若没有这样的 $k$，则令 $a(n)=0$。\n\n是否存在自然数 $M$，使每个 $n\\ge 1$ 都满足 $a(n)<M$？",
+      "title": "Murthy 的 OEIS A087372 猜想：使三的幂加偶数为素数的最小指数有统一上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153444-7007-murthy-a087372-least-prime-exponent-bound",
+  "review_scope": {
+    "boundary_cases": "The offset includes index one. The example at index 23 attests that exponent zero is excluded. A zero sequence value still lies within the conjecture.",
+    "correspondence": {
+      "conclusion": "One natural number M is required to be strictly larger than every sequence value at a positive index.",
+      "correspondence": "Nat.find implements minimization of the full prime candidate predicate. The nested Lean quantifiers express a single global strict bound.",
+      "definitions": "The sequence takes the least positive exponent making 3^k plus twice the index prime, with value zero when the defining set is empty.",
+      "hypotheses": "Indices and candidate exponents start at one. The conjecture has no hypothesis that some exponent succeeds at each index.",
+      "reviewer": "site-review-DlKw7Odez8E2-jFkjEyBcMRkjEu8pz9S2jCGsaZunj4",
+      "scope": "The review covers the full ternary A087372 conjecture and its closed negation, including all indices with zero sequence value.",
+      "source_statement": "A087372 COMMENTS conjectures a finite strict upper bound for all terms of the sequence defined in NAME."
+    },
+    "dependencies": "The target uses Mathlib Nat.Prime and Nat.find. The companion disproof directly applies the result at the fixed Trureturing revision.",
+    "domains": "Lean uses natural numbers for the bound, index and exponent. Positivity guards implement the two source domains.",
+    "nonvacuity": "The source data include both zero values and positive first-success values. The universal index range starts at one and is infinite.",
+    "preparer": "site-publication-8dcde5bffc4357cb1b9abd7a38543de454aff3f6",
+    "reviewer": "site-review-DlKw7Odez8E2-jFkjEyBcMRkjEu8pz9S2jCGsaZunj4",
+    "source_sha256": "a3c041f5d23a387f7f22169229ca3252e0f98fdda4b3e44b4892f2795beccacd",
+    "target_digest": "7f1f2766416b39d9d6d1e78f9f7f4ee64024fe6a764df829545b1e74d5b46345"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amarnath Murthy"
+    ],
+    "locator": "COMMENTS, “Conjecture: There exists a finite M such that a(n) < M for all n.” See NAME and OFFSET for the sequence and its index range, and EXAMPLE at index 23 for the positive-exponent convention.",
+    "path": "README.md",
+    "prior_credit": "Amarnath Murthy’s A087372 entry poses the strict uniform-bound conjecture. The cited Trureturing Lean theorem refutes the full assertion for the same sequence, including its zero-value convention.",
+    "revision": "8dcde5bffc4357cb1b9abd7a38543de454aff3f6",
+    "sha256": "a3c041f5d23a387f7f22169229ca3252e0f98fdda4b3e44b4892f2795beccacd"
+  },
+  "source_digest": "a3c041f5d23a387f7f22169229ca3252e0f98fdda4b3e44b4892f2795beccacd",
+  "sources": {
+    "README.md": {
+      "sha256": "a3c041f5d23a387f7f22169229ca3252e0f98fdda4b3e44b4892f2795beccacd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least positive exponent yielding a prime, with value zero if none qualifies. -/\nnoncomputable def murthyA087372FirstPrimeExponent (n : ℕ) : ℕ := by\n  classical\n  exact if h : ∃ k : ℕ, 1 ≤ k ∧ Nat.Prime (3 ^ k + 2 * n) then Nat.find h else 0\n\n/-- The strict uniform bound conjectured in OEIS A087372. -/\ndef wishpool_target_prop : Prop :=\n  ∃ M : ℕ, ∀ n : ℕ, 1 ≤ n → murthyA087372FirstPrimeExponent n < M\n",
+    "state": "preparing",
+    "target_digest": "7f1f2766416b39d9d6d1e78f9f7f4ee64024fe6a764df829545b1e74d5b46345"
+  },
+  "target_id": "proposition"
+}

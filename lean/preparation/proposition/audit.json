@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first index is 1. The total Lean definition also has a value at 0 outside the guard.",
+      "clause": "positive-index-domain",
+      "conclusion": "The strict bound applies at every index covered by the positive-index guard.",
+      "definitions": "The index is the n in the even offset 2*n in the prime candidate.",
+      "dependencies": "The offset convention is fixed by A087372 OFFSET, which gives 1 as its first component.",
+      "hypotheses": "The guard 1 ≤ n is the entire restriction on the index in the source domain.",
+      "nonvacuity": "The index domain contains 1, 10 and 23 and is unbounded. The examples use indices in this domain.",
+      "quantifiers": "The claim ranges over every natural index satisfying the positive-index guard.",
+      "scope_and_credit": "The index domain belongs to Amarnath Murthy’s A087372 conjecture as recorded in the source entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent 1 is admissible. At index 23, exponent 0 would yield prime 47 and conflict with the source value 3.",
+      "clause": "least-positive-prime-exponent",
+      "conclusion": "On the successful branch the output is the least positive exponent satisfying the prime predicate.",
+      "definitions": "Nat.find takes the least witness for the conjunction of exponent positivity and primality of 3^k plus 2*n.",
+      "dependencies": "NAME specifies the candidate and EXAMPLE at index 23 fixes positive exponents. Nat.find provides leastness.",
+      "hypotheses": "The prime predicate is ordinary Nat.Prime and the candidate uses the power on 3 alone.",
+      "nonvacuity": "The source gives a successful branch at n = 23 with k = 3, candidate 73 and earlier candidates 49 and 55.",
+      "quantifiers": "At any given index the existence guard ranges over all natural exponents satisfying 1 ≤ k.",
+      "scope_and_credit": "This clause formalizes the ternary power and even offset of Murthy’s A087372 definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sentinel is zero and the successful values start at one, so the two cases are distinguishable in the value.",
+      "clause": "zero-on-empty-set",
+      "conclusion": "The output on the empty branch is exactly zero. The nonempty branch returns an exponent at least one.",
+      "definitions": "The dependent conditional supplies Nat.find on a witness and returns the natural number zero on the empty branch.",
+      "dependencies": "The zero convention is stated in NAME and is realized by the else branch of the conditional.",
+      "hypotheses": "The empty-branch test uses the entire predicate 1 ≤ k and primality of 3^k + 2*n over all natural k.",
+      "nonvacuity": "The entry lists a(3) = 0 and a(23) = 3. Both branches have examples in the source data.",
+      "quantifiers": "For each index the fallback applies when the existential guard for positive prime-producing exponents fails.",
+      "scope_and_credit": "The fallback is part of Murthy’s sequence definition and is shared by the fixed Trureturing declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case M = 0 fails at every positive index because natural sequence values are nonnegative.",
+      "clause": "empty-branch-in-scope",
+      "conclusion": "At each empty index the very same bound requires the strict inequality 0 < M.",
+      "definitions": "The total sequence function is evaluated in the bound at both successful and empty indices.",
+      "dependencies": "The scope follows from the zero convention in NAME and the words for all n in COMMENTS.",
+      "hypotheses": "The only guard on an index is its positivity, which also holds at entries where the value is zero.",
+      "nonvacuity": "The source data have zero values among the positive indices, so the empty branch has instances within the bound.",
+      "quantifiers": "The universal quantifier in the conjecture includes every positive index with a zero sequence value.",
+      "scope_and_credit": "The zero-valued cases remain part of the conjecture attributed to Amarnath Murthy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite real bound, if available, can be enlarged to a natural bound. Strictness remains valid.",
+      "clause": "strict-uniform-bound",
+      "conclusion": "The positive target states a(n) < M everywhere in the domain. The fixed result proves its closed negation.",
+      "definitions": "The function on the left is the total least-positive-exponent sequence defined in the preceding clauses.",
+      "dependencies": "A087372 COMMENTS gives the strict comparison and quantifier order. The Lean target uses natural indices and bounds.",
+      "hypotheses": "The sentence assumes only the established sequence conventions. Each positive index is included.",
+      "nonvacuity": "Positive indices exist and the possible bounds are tested against the entire unbounded index domain.",
+      "quantifiers": "The natural bound M is chosen once, followed by the universal quantifier over indices starting at one.",
+      "scope_and_credit": "A087372 preserves Murthy’s original conjecture. Trureturing earns credit for the later complete refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cae3982d402132dc7d34d26b8af1e16be64623b437ef8eb400eb4d9fba9e75da",
+  "repository": "lean4human/L4H-20261210-153444-7007-murthy-a087372-least-prime-exponent-bound",
+  "reviewer_operation": "site-review-DlKw7Odez8E2-jFkjEyBcMRkjEu8pz9S2jCGsaZunj4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and OEIS A087372 NAME, OFFSET, COMMENTS and EXAMPLE account for the whole claim. The anchors cover the positive index domain, least positive exponent for primality of 3^k plus 2*n, exact zero fallback and a single strict bound across all indices including the zero values. The example at index 23 confirms that exponents start at one. The related A087371 COMMENTS concerns a distinct decimal sequence. The fixed Trureturing result negates the full A087372 claim with the same definitions and quantifiers.",
+  "source_digest": "a3c041f5d23a387f7f22169229ca3252e0f98fdda4b3e44b4892f2795beccacd",
+  "target_id": "proposition"
+}
