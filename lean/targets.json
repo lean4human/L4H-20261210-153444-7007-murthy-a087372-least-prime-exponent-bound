@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153444-7007-murthy-a087372-least-prime-exponent-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ be the least positive integer $k$ for which $3^k+2n$ is prime. If no such $k$ exists, set $a(n)=0$.\n\nDoes there exist a natural number $M$ such that $a(n)<M$ for every $n\\ge 1$?",
+          "title": "Murthy’s OEIS A087372 conjecture on a uniform bound for the least prime-producing exponent",
+          "value": "A uniform bound would let one decide whether a prime of the prescribed form occurs at a given index by testing the same finite list of exponents at every index."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为使 $3^k+2n$ 成为素数的最小正整数 $k$。若没有这样的 $k$，则令 $a(n)=0$。\n\n是否存在自然数 $M$，使每个 $n\\ge 1$ 都满足 $a(n)<M$？",
+          "title": "Murthy 的 OEIS A087372 猜想：使三的幂加偶数为素数的最小指数有统一上界",
+          "value": "若有统一上界，就能对每个下标检查同一有限组指数，判定是否有指数使对应的和成为素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amarnath Murthy"
+        ],
+        "locator": "COMMENTS, “Conjecture: There exists a finite M such that a(n) < M for all n.” See NAME and OFFSET for the sequence and its index range, and EXAMPLE at index 23 for the positive-exponent convention.",
+        "path": "README.md",
+        "prior_credit": "Amarnath Murthy’s A087372 entry poses the strict uniform-bound conjecture. The cited Trureturing Lean theorem refutes the full assertion for the same sequence, including its zero-value convention.",
+        "revision": "8dcde5bffc4357cb1b9abd7a38543de454aff3f6",
+        "sha256": "a3c041f5d23a387f7f22169229ca3252e0f98fdda4b3e44b4892f2795beccacd"
+      },
+      "state": "preparing",
+      "target_digest": "7f1f2766416b39d9d6d1e78f9f7f4ee64024fe6a764df829545b1e74d5b46345"
+    }
+  }
 }
