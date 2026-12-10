@@ -24,6 +24,30 @@
           "value": "若有统一上界，就能对每个下标检查同一有限组指数，判定是否有指数使对应的和成为素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset includes index one. The example at index 23 attests that exponent zero is excluded. A zero sequence value still lies within the conjecture.",
+        "correspondence": {
+          "conclusion": "One natural number M is required to be strictly larger than every sequence value at a positive index.",
+          "correspondence": "Nat.find implements minimization of the full prime candidate predicate. The nested Lean quantifiers express a single global strict bound.",
+          "definitions": "The sequence takes the least positive exponent making 3^k plus twice the index prime, with value zero when the defining set is empty.",
+          "hypotheses": "Indices and candidate exponents start at one. The conjecture has no hypothesis that some exponent succeeds at each index.",
+          "reviewer": "site-review-DlKw7Odez8E2-jFkjEyBcMRkjEu8pz9S2jCGsaZunj4",
+          "scope": "The review covers the full ternary A087372 conjecture and its closed negation, including all indices with zero sequence value.",
+          "source_statement": "A087372 COMMENTS conjectures a finite strict upper bound for all terms of the sequence defined in NAME."
+        },
+        "dependencies": "The target uses Mathlib Nat.Prime and Nat.find. The companion disproof directly applies the result at the fixed Trureturing revision.",
+        "domains": "Lean uses natural numbers for the bound, index and exponent. Positivity guards implement the two source domains.",
+        "evidence": {
+          "audit_sha256": "88b6dd9dc5dc5cee6c0b2e7b809caf46647b3f0a030964dd13cc90500100b8ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cae3982d402132dc7d34d26b8af1e16be64623b437ef8eb400eb4d9fba9e75da"
+        },
+        "nonvacuity": "The source data include both zero values and positive first-success values. The universal index range starts at one and is infinite.",
+        "preparer": "site-publication-8dcde5bffc4357cb1b9abd7a38543de454aff3f6",
+        "reviewer": "site-review-DlKw7Odez8E2-jFkjEyBcMRkjEu8pz9S2jCGsaZunj4",
+        "source_sha256": "a3c041f5d23a387f7f22169229ca3252e0f98fdda4b3e44b4892f2795beccacd",
+        "target_digest": "7f1f2766416b39d9d6d1e78f9f7f4ee64024fe6a764df829545b1e74d5b46345"
+      },
       "source": {
         "authors": [
           "Amarnath Murthy"
@@ -34,7 +58,7 @@
         "revision": "8dcde5bffc4357cb1b9abd7a38543de454aff3f6",
         "sha256": "a3c041f5d23a387f7f22169229ca3252e0f98fdda4b3e44b4892f2795beccacd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7f1f2766416b39d9d6d1e78f9f7f4ee64024fe6a764df829545b1e74d5b46345"
     }
   }
